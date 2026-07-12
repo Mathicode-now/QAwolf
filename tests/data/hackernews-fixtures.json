@@ -1,0 +1,194 @@
+[
+  {
+    "id": "TC-001",
+    "name": "resolves default browser type",
+    "resolver": "resolveBrowserType",
+    "assertion": "name",
+    "expected": "chromium"
+  },
+  {
+    "id": "TC-002",
+    "name": "resolves explicit browser type",
+    "resolver": "resolveBrowserType",
+    "assertion": "name",
+    "expected": "firefox",
+    "set": {
+      "HN_BROWSER": "firefox"
+    }
+  },
+  {
+    "id": "TC-003",
+    "name": "rejects invalid browser type",
+    "resolver": "resolveBrowserType",
+    "throws": true,
+    "errorPattern": "Unknown HN_BROWSER",
+    "set": {
+      "HN_BROWSER": "unknown"
+    }
+  },
+  {
+    "id": "TC-004",
+    "name": "resolves default timeout",
+    "resolver": "resolveTimeoutMs",
+    "assertion": "value",
+    "expected": 10000
+  },
+  {
+    "id": "TC-005",
+    "name": "resolves explicit timeout",
+    "resolver": "resolveTimeoutMs",
+    "assertion": "value",
+    "expected": 15000,
+    "set": {
+      "HN_TIMEOUT_MS": "15000"
+    }
+  },
+  {
+    "id": "TC-006",
+    "name": "rejects invalid timeout",
+    "resolver": "resolveTimeoutMs",
+    "throws": true,
+    "errorPattern": "Invalid HN_TIMEOUT_MS",
+    "set": {
+      "HN_TIMEOUT_MS": "abc"
+    }
+  },
+  {
+    "id": "TC-007",
+    "name": "resolves default start URL",
+    "resolver": "resolveStartUrl",
+    "assertion": "value",
+    "expected": "https://news.ycombinator.com/newest"
+  },
+  {
+    "id": "TC-008",
+    "name": "resolves explicit start URL",
+    "resolver": "resolveStartUrl",
+    "assertion": "value",
+    "expected": "https://news.ycombinator.com/newest",
+    "set": {
+      "HN_URL": "https://news.ycombinator.com/newest"
+    }
+  },
+  {
+    "id": "TC-009",
+    "name": "rejects invalid start URL",
+    "resolver": "resolveStartUrl",
+    "throws": true,
+    "errorPattern": "Invalid HN_URL",
+    "set": {
+      "HN_URL": "not-a-url"
+    }
+  },
+  {
+    "id": "TC-010",
+    "name": "resolves default article count",
+    "resolver": "resolveArticleCount",
+    "assertion": "value",
+    "expected": 100
+  },
+  {
+    "id": "TC-011",
+    "name": "resolves explicit article count",
+    "resolver": "resolveArticleCount",
+    "assertion": "value",
+    "expected": 25,
+    "set": {
+      "HN_ARTICLE_COUNT": "25"
+    }
+  },
+  {
+    "id": "TC-012",
+    "name": "rejects invalid article count",
+    "resolver": "resolveArticleCount",
+    "throws": true,
+    "errorPattern": "Invalid HN_ARTICLE_COUNT",
+    "set": {
+      "HN_ARTICLE_COUNT": "0"
+    }
+  },
+  {
+    "id": "TC-013",
+    "name": "resolves default sort order",
+    "resolver": "resolveSortOrder",
+    "assertion": "sortOrder",
+    "expected": {
+      "name": "desc",
+      "label": "newest to oldest"
+    }
+  },
+  {
+    "id": "TC-014",
+    "name": "resolves asc sort order",
+    "resolver": "resolveSortOrder",
+    "assertion": "sortOrder",
+    "expected": {
+      "name": "asc",
+      "label": "oldest to newest"
+    },
+    "set": {
+      "HN_SORT_ORDER": "asc"
+    }
+  },
+  {
+    "id": "TC-015",
+    "name": "rejects invalid sort order",
+    "resolver": "resolveSortOrder",
+    "throws": true,
+    "errorPattern": "Unknown HN_SORT_ORDER",
+    "set": {
+      "HN_SORT_ORDER": "sideways"
+    }
+  },
+  {
+    "id": "TC-016",
+    "name": "resolves default headless mode",
+    "resolver": "resolveHeadless",
+    "assertion": "value",
+    "expected": true
+  },
+  {
+    "id": "TC-017",
+    "name": "resolves explicit headless mode",
+    "resolver": "resolveHeadless",
+    "assertion": "value",
+    "expected": false,
+    "set": {
+      "HEADLESS": "false"
+    }
+  },
+  {
+    "id": "TC-018",
+    "name": "rejects invalid headless mode",
+    "resolver": "resolveHeadless",
+    "throws": true,
+    "errorPattern": "Invalid HEADLESS",
+    "set": {
+      "HEADLESS": "maybe"
+    }
+  },
+  {
+    "id": "TC-019",
+    "name": "resolves newest URL with asc sort and article count 5",
+    "resolver": "resolveStartUrl",
+    "assertion": "value",
+    "expected": "https://news.ycombinator.com/newest",
+    "set": {
+      "HN_URL": "https://news.ycombinator.com/newest",
+      "HN_SORT_ORDER": "asc",
+      "HN_ARTICLE_COUNT": "5"
+    }
+  },
+  {
+    "id": "TC-020",
+    "name": "resolves newest URL with desc sort and article count 100",
+    "resolver": "resolveStartUrl",
+    "assertion": "value",
+    "expected": "https://news.ycombinator.com/newest",
+    "set": {
+      "HN_URL": "https://news.ycombinator.com/newest",
+      "HN_SORT_ORDER": "desc",
+      "HN_ARTICLE_COUNT": "100"
+    }
+  }
+]

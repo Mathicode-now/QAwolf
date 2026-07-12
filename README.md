@@ -26,6 +26,65 @@ Why do you want to work at QA Wolf? Please record a short, ~2 min video using [L
 2. A walk-through demonstration of your code, showing a successful execution
 
 The answer and walkthrough should be combined into *one* video, and must be recorded using Loom as the submission page only accepts Loom links.
+## Testing
+
+This repository includes Playwright-based validation with reusable helper logic and functional coverage.
+
+- Test file: `tests/hackernews.spec.js`
+- Key case IDs:
+  - `TC-001` through `TC-010`: env parsing and validation helpers
+  - `TC-011`: reachable URL returns HTTP 200
+  - `TC-012`: HTTP 500 response is rejected
+  - `TC-013`: navigation timeout is rejected
+  - `TC-014` through `TC-016`: URL, article count, and timeout parsing checks
+
+Run the test suite with:
+
+```bash
+npm test
+```
+
+Or run the focused Playwright spec directly:
+
+```bash
+npx playwright test tests/hackernews.spec.js --config=playwright.config.js
+```
+
+### Notes
+
+- The main script entry point is `index.js` and calls `lib/hackernews.js`.
+- The tests use a local HTTP stub server where needed, so they validate both success and failure flows.
+
+## Solution Architecture
+
+The following diagram shows how the runtime entry point, the core Hacker News logic, Playwright configuration, and fixture-driven tests fit together:
+
+```mermaid
+flowchart TD
+    A[User runs node index.js] --> B[index.js]
+    B --> C[lib/hackernews.js]
+
+    D[Playwright runner] --> E[playwright.config.js]
+    E --> F[tests/hackernews.spec.js]
+    F --> G[tests/data/hackernews-fixtures.json]
+
+    H[Environment variables] --> C
+    H --> F
+
+    C --> I[Browser automation with Playwright]
+    I --> J[Hacker News page]
+    C --> K[Validation output]
+
+    F --> L[Test assertions]
+    L --> M[Pass/Fail result]
+```
+
+### How the solution works
+
+- [index.js](index.js) is the CLI entry point and invokes the main sorter.
+- [lib/hackernews.js](lib/hackernews.js) resolves configuration from environment variables, launches Playwright, opens Hacker News, collects article IDs, and validates the ordering.
+- [tests/hackernews.spec.js](tests/hackernews.spec.js) runs fixture-driven cases from [tests/data/hackernews-fixtures.json](tests/data/hackernews-fixtures.json) to verify the resolver logic.
+- [playwright.config.js](playwright.config.js) tells Playwright where the tests live and how to run them.
 
 ## Frequently Asked Questions
 
